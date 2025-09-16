@@ -1,0 +1,31 @@
+name: Sumireko
+version: '${version}'
+description: '${description}'
+main: club.nankai.mc.sumireko.SumirekoPlugin
+api-version: '1.20'
+author: pyinglie
+website: https://github.com/sVoxelDev/spigot-plugin-template
+depend: [ProtocolLib]
+
+commands:
+  airegion:
+    description: Manage AI regions
+    usage: /<command> <set|bind|list|remove> [args...]
+    permission: sumireko.admin
+    aliases: [ air, region ]
+  publicmode:
+    description: Toggle public chat mode
+    usage: /<command>
+    permission: sumireko.publicmode
+    aliases: [ pm ]
+
+permissions:
+  sumireko.admin:
+    description: Allow access to AI region management
+    default: op
+  sumireko.publicmode:
+    description: Allow toggling public chat mode
+    default: true
+  sumireko.use:
+    description: Allow using AI features
+    default: true

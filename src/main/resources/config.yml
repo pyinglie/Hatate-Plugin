@@ -1,0 +1,176 @@
+# Sumireko Plugin Configuration
+
+# AI API Settings
+ai:
+  # API provider: openai, claude, or custom
+  provider: "openai"
+
+  # API Configuration
+  api:
+    # OpenAI Configuration
+    openai:
+      url: "https://api.openai.com/v1/chat/completions"
+      key: "your-openai-api-key-here"
+      model: "gpt-3.5-turbo"
+      max_tokens: 150
+      temperature: 0.7
+
+    # Claude Configuration
+    claude:
+      url: "https://api.anthropic.com/v1/messages"
+      key: "your-claude-api-key-here"
+      model: "claude-3-haiku-20240307"
+      max_tokens: 150
+
+    # Coze Configuration
+    coze:
+      # Personal Access Token from https://www.coze.com/open/oauth/pats
+      token: "your-coze-api-token-here"
+      # Bot ID (found in the bot's URL)
+      bot_id: "your-bot-id-here"
+      # API base URL (use https://api.coze.cn for CN environment)
+      base_url: "https://api.coze.com"
+      max_tokens: 150
+      temperature: 0.7
+
+
+    # Custom API Configuration
+    custom:
+      url: "https://your-custom-api.com/chat"
+      key: "your-custom-api-key"
+      headers:
+        "Content-Type": "application/json"
+
+  # Request timeout in seconds
+  timeout: 10
+
+  # System prompts
+  prompts:
+    welcome: "欢迎 {player} 进入服务器！请为这位新玩家提供友好的欢迎和简短的游戏建议。"
+    region_enter: "玩家 {player} 进入了区域 {region}。{question}"
+    camera_shot: "玩家 {player} 在 {time} 从 {distance}米外对区域 {region} 进行了拍摄。请为这张照片提供有趣的区域介绍和拍摄建议，考虑拍摄距离和角度，保持简洁有趣。"
+# Chat Settings
+chat:
+  # Keyword to trigger AI in public mode
+  trigger_keyword: "南姬"
+
+  # Default chat mode (true = public, false = private)
+  default_public_mode: false
+
+  # Messages
+  messages:
+    public_mode_enabled: "&a[Sumireko] 公开聊天模式已启用"
+    public_mode_disabled: "&c[Sumireko] 私密聊天模式已启用"
+    ai_thinking: "&7[Sumireko] AI正在思考中..."
+    api_error: "&c[Sumireko] AI服务暂时不可用，请稍后再试"
+    no_permission: "&c[Sumireko] 你没有权限使用此功能"
+
+# Region Settings
+regions:
+  # Default region question
+  default_question: "这是一个特殊区域，请为进入的玩家介绍这里的特色。"
+
+  # Tool item for region selection
+  selection_tool: "WOODEN_AXE"
+
+  # Region enter cooldown settings
+  # 区域进入冷却时间（秒）- 每个玩家独立计算
+  enter_cooldown: 300  # 5分钟 = 300秒
+
+  # 是否启用区域进入冷却
+  enable_cooldown: true
+
+  # 是否显示冷却提示消息
+  show_cooldown_message: false
+
+  # Messages
+  messages:
+    tool_given: "&a[Sumireko] 已给予你区域选择工具"
+    pos1_set: "&a[Sumireko] 位置1已设置: &f{x}, {y}, {z}"
+    pos2_set: "&a[Sumireko] 位置2已设置: &f{x}, {y}, {z}"
+    region_created: "&a[Sumireko] 区域 &f{name} &a创建成功"
+    region_bound: "&a[Sumireko] 区域 &f{name} &a已绑定问题"
+    region_not_found: "&c[Sumireko] 区域 &f{name} &c不存在"
+    region_exists: "&c[Sumireko] 区域 &f{name} &c已存在"
+    selection_incomplete: "&c[Sumireko] 请先选择两个位置点"
+    region_cooldown_active: "&7[Sumireko] 区域 &f{name} &7进入冷却中，剩余 &f{time} &7秒"
+
+camera:
+  # 是否启用相机功能
+  enabled: true
+
+  # 相机物品配置
+  item:
+    material: "CARROT_ON_A_STICK"
+    name: "&b&l[SumirekoAI] 相机"
+    lore:
+      - "&7右键放大视野 (当前: {zoom})"
+      - "&7左键截图并恢复视野"
+      - "&7探索区域的最佳伙伴"
+      - "&8检测距离: 250米"
+      - "&8冷却时间: {cooldown}秒"
+
+  # 视野放大配置
+  zoom:
+    enabled: true
+    levels: [70, 50, 30, 10]    # FOV值：4个缩放级别
+    level_names: ["1x", "1.4x", "2.3x", "7x"]  # 显示名称
+    default_fov: 70             # 默认FOV（未缩放状态）
+    zoom_sound: "UI_BUTTON_CLICK"
+    reset_sound: "BLOCK_NOTE_BLOCK_PLING"
+
+  # 截图功能配置
+  screenshot:
+    enabled: true
+    client_side: true
+    show_save_path: true
+    auto_reset_zoom: true
+
+  # AI讲解配置
+  ai_explanation:
+    enabled: true
+    cooldown: 120
+    max_detection_distance: 250
+    cooldown_message: "&7[相机] AI讲解冷却中，剩余 &f{time} &7秒（拍摄正常）"
+
+  # 自动补充配置
+  auto_give:
+    on_spawn: true
+    on_join: true
+    on_respawn: true
+    check_slot: 0
+
+  # 自动重置配置
+  auto_reset:
+    enabled: true
+    check_interval: 20
+    play_reset_sound: true
+    show_reset_message: true
+    reset_message: "&7[相机] 自动恢复视野"
+
+  # 相机消息
+  messages:
+    camera_given: "&a[SumirekoAI] 已给予你相机，开始探索之旅吧！"
+    zoom_changed: "&7[相机] 缩放级别: &f{level} &7(FOV: {fov})"
+    zoom_reset: "&7[相机] 视野已恢复正常"
+    zoom_disabled: "&7[相机] 缩放功能已被禁用"
+
+    # 截图消息
+    screenshot_with_ai: "&a[相机] 📷 截图已保存！AI正在分析..."
+    screenshot_without_ai: "&a[相机] 📷 截图已保存！（AI讲解冷却中）"
+    screenshot_path: "&7💾 保存位置: .minecraft/screenshots/"
+    screenshot_fallback: "&e[相机] 📷 拍摄完成！请按 F2 键截图保存"
+    screenshot_fallback_no_ai: "&e[相机] 📷 拍摄完成！请按 F2 键截图保存（AI讲解冷却中）"
+
+    # 其他消息
+    feature_disabled: "&c[相机] 此功能已被禁用"
+    region_detected: "&7[相机] 检测到区域: &f{region} &7(距离: {distance}m)"
+    no_region_detected: "&7[相机] 未检测到附近区域"
+
+# Debug settings
+debug:
+  enabled: false
+  log_ai_requests: false
+  log_player_messages: false
+  log_region_cooldowns: false
+  log_camera_actions: false
